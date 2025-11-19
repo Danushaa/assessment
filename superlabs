@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1MDM - Medical Equipment Marketplace</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: white;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #d90000;
+        }
+
+        .logo-text {
+            margin-left: 5px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        .top-right-meta a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 15px;
+            font-size: 12px;
+        }
+
+        .hero-section {
+            display: flex;
+            justify-content: space-between;
+            padding: 80px 50px;
+            background-color: white;
+            position: relative;
+            overflow: hidden; 
+        }
+
+        .hero-section::before {
+            content: none;
+        }
+
+        .hero-left {
+            flex: 1;
+            padding-right: 50px;
+            z-index: 2;
+        }
+
+        .hero-left h1 {
+            font-size: 48px;
+            margin: 10px 0 20px 0;
+            line-height: 1.1;
+        }
+
+        .hero-left p {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .buttons a {
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            margin-right: 15px;
+        }
+        
+        .start-selling {
+            background-color: #d90000;
+            color: white;
+            border: 1px solid #d90000;
+        }
+
+        .chat-consultant {
+            background-color: transparent;
+            color: #333;
+            border: 1px solid #ccc;
+        }
+
+        .hero-center {
+            width: 300px;
+            height: 300px;
+            background-color: #e0e0e0;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            color: #777;
+            margin: 0 50px;
+            z-index: 2;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-right {
+            width: 250px;
+            z-index: 2;
+        }
+
+        .stat-item {
+            margin-bottom: 30px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #d90000;
+            margin-bottom: 5px;
+        }
+
+        .stat-description {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.4;
+        }
+        
+        .video-section {
+            padding: 80px 50px;
+            background-color: white;
+            text-align: center;
+        }
+        
+        .section-heading {
+            font-size: 30px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 60px;
+        }
+
+        .video-content-container {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .video-player {
+            width: 50%;
+            padding-right: 50px;
+            height: 350px; 
+            background-color: #eee;
+            position: relative;
+            overflow: hidden;
+            border-radius: 5px;
+        }
+
+        .video-player-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .video-player-overlay img {
+            width: 120px; 
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .feature-list {
+            width: 50%;
+            padding-left: 50px;
+        }
+
+        .feature-list p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        .feature-list strong {
+            color: #d90000;
+        }
+
+        .red-banner-section {
+            background-color: #d90000; 
+            color: white;
+            text-align: center;
+            padding: 100px 50px; 
+        }
+
+        .red-banner-section h2 {
+            font-size: 40px; 
+            font-weight: bold;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .red-banner-section p {
+            font-size: 18px;
+            line-height: 1.5;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .grow-business-section {
+            background-color: white;
+            padding: 80px 50px;
+            text-align: center;
+        }
+
+        .grow-business-section h3 {
+            font-size: 28px;
+            font-weight: 500;
+            color: #d90000; 
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .support-section {
+            display: flex;
+            background-color: white;
+            padding: 50px 50px 100px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: flex-start;
+        }
+
+        .support-sidebar {
+            width: 250px;
+            padding-right: 50px;
+        }
+
+        .sidebar-item {
+            font-size: 18px;
+            padding: 15px 0;
+            color: #333;
+            font-weight: normal;
+            border-left: 3px solid transparent;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-item-active {
+            color: #d90000;
+            font-weight: bold;
+            border-left: 3px solid #d90000;
+            padding-left: 15px; 
+            margin-left: -15px;
+        }
+        
+        .sidebar-item:not(.sidebar-item-active) {
+            padding-left: 15px;
+        }
+
+        .support-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .support-text {
+            max-width: 500px;
+        }
+
+        .support-text h2 {
+            font-size: 40px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .support-text p {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .support-graphic {
+            width: 350px;
+            height: 300px;
+            background-color: #f0f0f0; 
+            border-radius: 10px;
+            margin-left: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .testimonial-section {
+            background-color: white;
+            padding: 50px 0 100px;
+            text-align: center;
+        }
+        
+        .testimonial-section h2 {
+            font-size: 28px;
+            font-weight: bold;
+            color: #d90000; 
+            margin-bottom: 60px;
+        }
+
+        .testimonial-slider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            height: 500px;
+        }
+
+        .slider-arrow {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            color: #d90000;
+            border: 1px solid #d90000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: absolute;
+            z-index: 10;
+        }
+
+        .arrow-left {
+            left: 20px;
+        }
+        .arrow-right {
+            right: 20px;
+        }
+
+        .testimonial-card {
+            display: flex;
+            width: 80%;
+            max-width: 1000px;
+            background-color: #f7f7f7; 
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: absolute;
+            transition: opacity 0.5s ease;
+        }
+
+        .testimonial-text {
+            width: 40%;
+            padding: 50px 30px;
+            text-align: left;
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 50px;
+            color: #d90000;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            line-height: 1;
+        }
+
+        .testimonial-text p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-top: 40px;
+            color: #333;
+        }
+
+        .testimonial-photo {
+            width: 60%;
+            height: 500px; 
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .footer-cta-banner {
+            background-color: #d90000;
+            background-image: url('https://via.placeholder.com/1920x400/b00000/ffffff?text=Background+Pattern');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-cta-banner h2 {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .footer-cta-banner .buttons a {
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 16px;
+            margin: 0 10px;
+            border: 1px solid white;
+        }
+
+        .footer-cta-banner .buttons .start-selling {
+            background-color: white;
+            color: #d90000;
+        }
+
+        .footer-cta-banner .buttons .chat-consultant {
+            background-color: transparent;
+            color: white;
+        }
+
+        .footer-main {
+            background-color: #1a1a1a;
+            color: #ccc;
+            padding: 60px 50px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-column .logo {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-column p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .footer-column h4 {
+            font-size: 16px;
+            color: white;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            text-decoration: none;
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .fixed-cta-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .fixed-cta-container .cta-button {
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            display: inline-block;
+            text-align: center;
+            min-width: 150px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .fixed-cta-container .start-selling-cta {
+            background-color: #d90000;
+            color: white;
+            border: 1px solid #d90000;
+        }
+
+        .fixed-cta-container .chat-consultant-cta {
+            background-color: white;
+            color: #d90000;
+            border: 1px solid #d90000;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div style="font-size: 12px; color: #555;">World's Largest Medical Equipment Market Place</div>
+        <div class="top-right-meta">
+            <a href="#">My account</a>
+            <span>|</span>
+            <a href="#">Contact Us</a>
+        </div>
+    </div>
+
+    <div class="header">
+        <div class="logo">
+            <span style="font-size: 30px; line-height: 1;">1</span>
+            <span class="logo-text">MDM</span>
+        </div>
+        <div class="nav-links">
+            <a href="#">About Us</a>
+            <a href="#">Our Story</a>
+            <a href="#" style="font-weight: bold;">Sell on 1MDM</a>
+            <a href="#">Pricing</a>
+        </div>
+    </div>
+    
+    <div class="hero-section">
+        <div class="hero-left">
+            <p style="color: #d90000; font-weight: bold;">Sell on 1mdm.com</p>
+            <h1>Reach millions of B2B buyers globally</h1>
+            
+            <div class="buttons" style="display: none;">
+                <a href="#" class="start-selling">Start selling (Hidden)</a>
+                <a href="#" class="chat-consultant">Chat with consultant (Hidden)</a>
+            </div>
+        </div>
+
+        <div class="hero-center">
+            
+        </div>
+
+        <div class="hero-right">
+            <div class="stat-item">
+                <div class="stat-number">26,000,000</div>
+                <div class="stat-description">active buyers globally</div>
+            </div>
+            
+            <div class="stat-item">
+                <div class="stat-number">400,000</div>
+                <div class="stat-description">product inquiries daily</div>
+            </div>
+            
+            <div class="stat-item">
+                <div class="stat-number">200</div>
+                <div class="stat-description">countries and regions represented</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="video-section">
+        
+        <h2 class="section-heading">1mdm.com is a leading ecommerce platform that helps SMEs go global</h2>
+        
+        <div class="video-content-container">
+            
+            <div class="video-player">
+                <div class="video-player-overlay">
+                    
+                    <img src="https://via.placeholder.com/100x40/d90000/FFFFFF?text=1MDM" alt="1MDM Logo" />
+                    
+                </div>
+            </div>
+            
+            <div class="feature-list">
+                <p>Connect with millions of business buyers from around the world.</p>
+                
+                <p>Get the tools and know-how to build a successful ecommerce presence for your business.</p>
+                
+                <p>Pocket more from each sale, with take rates as low as 0% in some cases.</p>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="red-banner-section">
+        <h2>Largest number of products & categories of medical devices on a single place - 1mdm.com</h2>
+        <p>Connect with buyers worldwide for your product & start selling now.</p>
+    </div>
+
+    <div class="grow-business-section">
+        <h3>Grow your business with a suite of tools built for you</h3>
+    </div>
+    
+    <div class="support-section">
+        <div class="support-sidebar">
+            <div class="sidebar-item" data-target="storefront">Custom storefront</div>
+            <div class="sidebar-item" data-target="advertising">Advertising tools</div>
+            <div class="sidebar-item" data-target="data">Data and analytics</div>
+            <div class="sidebar-item sidebar-item-active" data-target="support">Customers support</div>
+        </div>
+        
+        <div class="support-content">
+            <div class="support-text">
+                <h2 id="support-heading">Know you’re supported throughout your journey</h2>
+                <p id="support-paragraph">From onboarding help to online chats to local support during business hours and account optimization tips -- we're here for you</p>
+            </div>
+            <div class="support-graphic">
+                [Placeholder for Customer Service Illustration]
+            </div>
+        </div>
+    </div>
+
+    <div class="testimonial-section">
+        <h2>Success stories from 1mdm.com sellers</h2>
+        
+        <div class="testimonial-slider">
+            <div class="slider-arrow arrow-left" id="prevSlide">←</div>
+            
+            <div class="testimonial-card" id="card1">
+                <div class="testimonial-text">
+                    <div class="quote-icon">“</div>
+                    <p>Mr David runs a manufacturing company that works in this field of medical devices. With administrative and production across the country. With full respect for environment and several years' experience using IP systems that are conventional</p>
+                </div>
+                <div class="testimonial-photo" style="background-image: url('https://via.placeholder.com/800x500/cccccc/333333?text=Mr+David');">
+                    </div>
+            </div>
+
+            <div class="testimonial-card" id="card2" style="opacity: 0; pointer-events: none;">
+                <div class="testimonial-text">
+                    <div class="quote-icon">“</div>
+                    <p>LTA International Global Services LLC is a Florida-based export management company that sells top Medical device products from major US brands to importers and distributors around the globe. Founded in 1994 by Loyd, LTA's long-standing expertise in **logistics and pricing** has made it one of the most successful international trade businesses in the USA.</p>
+                </div>
+                <div class="testimonial-photo" style="background-image: url('https://via.placeholder.com/800x500/007bff/ffffff?text=Photo+of+Loyd');">
+                    </div>
+            </div>
+
+            <div class="slider-arrow arrow-right" id="nextSlide">→</div>
+        </div>
+    </div>
+
+    <div class="footer-cta-banner">
+        <h2>Ready to Grow Your Business?</h2>
+        <div class="buttons">
+            <a href="#" class="start-selling">Start selling</a>
+            <a href="#" class="chat-consultant">Chat with consultant</a>
+        </div>
+    </div>
+
+    <footer class="footer-main">
+        <div class="footer-column">
+            <div class="logo">
+                <span style="font-size: 30px; line-height: 1;">1</span>
+                <span class="logo-text">MDM</span>
+            </div>
+            <p>One Medical Devices</p>
+            <p>Market Place</p>
+        </div>
+
+        <div class="footer-column">
+            <h4>Platform</h4>
+            <ul>
+                <li><a href="#">Sell on 1MDM</a></li>
+                <li><a href="#">Pricing</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Our Story</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Brands</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h4>Press Room</h4>
+            <ul>
+                <li><a href="#">Images & B-roll</a></li>
+            </ul>
+            <h4>Policies</h4>
+            <ul>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Delivery Information</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h4>Reach Us</h4>
+            <ul>
+                <li><a href="#">Corporate Information</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+    </footer>
+    
+    <div class="fixed-cta-container">
+        <a href="#" class="cta-button start-selling-cta">Start Selling</a>
+        <a href="#" class="cta-button chat-consultant-cta">Customer Service</a>
+    </div>
+
+    <script>
+        const supportContentData = {
+            'storefront': {
+                heading: 'Set up a store that showcases your brand',
+                paragraph: 'Differentiate yourself from the competition with a full store dedicated to your products—no coding or design skills necessary!',
+            },
+            'advertising': {
+                heading: 'Increase exposure by up to 120% with a suite of smart advertising tools.',
+                paragraph: 'Get your products placed in the right spots to be noticed by the exact audience you are targeting.',
+            },
+            'data': {
+                heading: 'Optimize your every move with in-depth data and customer insights',
+                paragraph: 'Improve performance with dashboards detailing product exposure, click volume, spend, average cost, store visits, and more.',
+            },
+            'support': {
+                heading: 'Know you’re supported throughout your journey',
+                paragraph: 'From onboarding help to online chats to local support during business hours and account optimization tips -- we\'re here for you',
+            }
+        };
+
+        function switchSupportContent(targetId) {
+            document.querySelectorAll('.support-sidebar .sidebar-item').forEach(item => {
+                item.classList.remove('sidebar-item-active');
+            });
+            const clickedItem = document.querySelector(`.support-sidebar .sidebar-item[data-target="${targetId}"]`);
+            if (clickedItem) {
+                clickedItem.classList.add('sidebar-item-active');
+            }
+
+            const content = supportContentData[targetId];
+            if (content) {
+                document.getElementById('support-heading').textContent = content.heading;
+                document.getElementById('support-paragraph').textContent = content.paragraph;
+            }
+        }
+
+        
+        const card1 = document.getElementById('card1');
+        const card2 = document.getElementById('card2');
+        const prevSlide = document.getElementById('prevSlide');
+        const nextSlide = document.getElementById('nextSlide');
+        let currentCard = 1;
+
+        function showCard(index) {
+            if (index === 1) {
+                card1.style.opacity = '1';
+                card1.style.pointerEvents = 'auto';
+                card1.style.zIndex = '1';
+                card2.style.opacity = '0';
+                card2.style.pointerEvents = 'none';
+                card2.style.zIndex = '0';
+                currentCard = 1;
+            } else if (index === 2) {
+                card1.style.opacity = '0';
+                card1.style.pointerEvents = 'none';
+                card1.style.zIndex = '0';
+                card2.style.opacity = '1';
+                card2.style.pointerEvents = 'auto';
+                card2.style.zIndex = '1';
+                currentCard = 2;
+            }
+        }
+
+        prevSlide.addEventListener('click', () => {
+            
+            showCard(1); 
+        });
+
+        nextSlide.addEventListener('click', () => {
+            
+            showCard(2); 
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.support-sidebar .sidebar-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    switchSupportContent(this.getAttribute('data-target'));
+                });
+            });
+            switchSupportContent('support');
+            showCard(1); 
+        });
+    </script>
+
+</body>
+</html>
